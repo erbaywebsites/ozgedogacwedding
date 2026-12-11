@@ -1,0 +1,767 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-paper: var(--paper);
+  --color-moss: var(--moss);
+  --color-gold: var(--gold);
+  --color-ink-blue: var(--ink-blue);
+  --color-ink-red: var(--ink-red);
+  --color-ink-green: var(--ink-green);
+  --font-hand: "Grenze", Georgia, "Times New Roman", serif;
+  --font-blackletter: "Grenze Gotisch", "UnifrakturCook", "Old English Text MT", serif;
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Editor / app chrome: warm paper with moss green ink */
+  --background: oklch(0.962 0.022 90);
+  --foreground: oklch(0.27 0.035 140);
+  --card: oklch(0.985 0.012 90);
+  --card-foreground: oklch(0.27 0.035 140);
+  --popover: oklch(0.985 0.012 90);
+  --popover-foreground: oklch(0.27 0.035 140);
+  --primary: oklch(0.36 0.07 145);
+  --primary-foreground: oklch(0.97 0.02 90);
+  --secondary: oklch(0.92 0.035 90);
+  --secondary-foreground: oklch(0.27 0.035 140);
+  --muted: oklch(0.93 0.028 90);
+  --muted-foreground: oklch(0.45 0.035 120);
+  --accent: oklch(0.9 0.07 95);
+  --accent-foreground: oklch(0.27 0.035 140);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.984 0.003 90);
+  --border: oklch(0.85 0.045 88);
+  --input: oklch(0.82 0.05 88);
+  --ring: oklch(0.66 0.13 85);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+
+  /* Storybook: paper, cover and desk */
+  --paper: oklch(0.955 0.032 92);
+  --paper-shade: oklch(0.9 0.045 88);
+  --paper-under: oklch(0.86 0.05 86);
+  --moss: oklch(0.33 0.065 143);
+  --moss-dark: oklch(0.23 0.05 143);
+  --moss-light: oklch(0.4 0.07 143);
+  --desk: oklch(0.15 0.02 70);
+  --desk-light: oklch(0.27 0.035 75);
+  --gold: oklch(0.73 0.115 86);
+  --gold-light: oklch(0.86 0.1 94);
+  --gold-dark: oklch(0.56 0.1 74);
+  --shade: oklch(0.25 0.04 70);
+
+  /* Felt-tip marker inks used by the doodles and the handwriting */
+  --ink-blue: oklch(0.43 0.2 266);
+  --ink-green: oklch(0.6 0.18 146);
+  --ink-red: oklch(0.56 0.225 25);
+  --ink-yellow: oklch(0.88 0.17 96);
+  --ink-orange: oklch(0.68 0.19 48);
+  --ink-black: oklch(0.2 0.02 60);
+  --ink-skin: oklch(0.88 0.055 62);
+  --ink-gold: oklch(0.82 0.13 90);
+
+  --sb-flip: 0.95s;
+  --sb-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .08 .7 0 0 0 -.24'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --sb-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .19 0 0 0 0 .03 1.7 0 0 0 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* ==========================================================================
+   Storybook (the fairy-tale diary). Sizes use container units so the same book
+   fits a phone screen, a desktop spread and the editor's preview box.
+   ========================================================================== */
+
+.sb-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    var(--sb-grain),
+    radial-gradient(120% 85% at 50% 38%, var(--desk-light), var(--desk) 72%);
+  color: var(--paper);
+  font-family: var(--font-hand);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.sb-stage[data-embedded="true"] {
+  height: 100%;
+}
+.sb-language {
+  display: flex;
+  justify-content: center;
+  flex: none;
+  gap: 0.25rem;
+  padding-top: max(0.25rem, env(safe-area-inset-top));
+}
+.sb-language .sb-language-btn {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.85rem;
+  font-size: 1rem;
+  color: var(--paper);
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+}
+.sb-language .sb-language-btn:hover,
+.sb-language .sb-language-btn[aria-pressed="true"] {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold);
+}
+.sb-stage button {
+  font-family: inherit;
+  cursor: pointer;
+}
+.sb-stage :focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+.sb-area {
+  flex: 1 1 0;
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  padding-top: env(safe-area-inset-top);
+}
+
+.sb-book {
+  --sb-h: min(calc(100cqh - 1.25rem), calc((100cqw - 1.5rem) * 1.75));
+  position: relative;
+  height: var(--sb-h);
+  width: min(calc(100cqw - 1.5rem), calc(var(--sb-h) / 1.3));
+  perspective: 2400px;
+  transition: transform var(--sb-flip) cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+.sb-book[data-mode="spread"] {
+  --sb-h: min(calc(100cqh - 2.5rem), calc((100cqw - 4rem) / 2 * 1.42));
+  width: calc(var(--sb-h) / 1.42 * 2);
+}
+.sb-book[data-mode="spread"][data-open="false"] {
+  transform: translateX(-25%);
+}
+
+.sb-book[data-ready="false"],
+.sb-book[data-ready="false"] * {
+  transition: none !important;
+}
+
+/* The green cover boards the pages rest on. */
+.sb-board {
+  position: absolute;
+  inset: -0.3rem -0.35rem -0.35rem -0.3rem;
+  border-radius: 0.5rem;
+  background: var(--sb-grain), linear-gradient(100deg, var(--moss-dark), var(--moss) 60%, var(--moss-dark));
+  box-shadow:
+    0 1.6rem 3rem -1rem oklch(0 0 0 / 0.75),
+    0 0.3rem 0.6rem oklch(0 0 0 / 0.5);
+  transition: left var(--sb-flip) cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+.sb-book[data-mode="spread"] .sb-board {
+  inset: -0.55rem;
+}
+.sb-book[data-mode="spread"][data-open="false"] .sb-board {
+  left: calc(50% - 0.3rem);
+}
+
+.sb-leaf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition:
+    transform var(--sb-flip) cubic-bezier(0.45, 0.05, 0.3, 1),
+    z-index 0s linear calc(var(--sb-flip) / 2),
+    opacity 0.2s linear 0s;
+}
+.sb-book[data-mode="spread"] .sb-leaf {
+  left: 50%;
+  width: 50%;
+}
+.sb-leaf[data-turned="true"] {
+  transform: rotateY(-180deg);
+}
+/* On a phone a turned page swings away to the left and fades out of the way. */
+.sb-book[data-mode="single"] .sb-leaf[data-turned="true"] {
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--sb-flip) cubic-bezier(0.45, 0.05, 0.3, 1),
+    z-index 0s linear calc(var(--sb-flip) / 2),
+    opacity 0.3s linear calc(var(--sb-flip) * 0.45);
+}
+
+.sb-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: 0.2rem 0.45rem 0.45rem 0.2rem;
+}
+.sb-face--back {
+  transform: rotateY(180deg);
+  border-radius: 0.45rem 0.2rem 0.2rem 0.45rem;
+}
+/* Light falling across the page while it turns. */
+.sb-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to right, oklch(from var(--shade) l c h / 0.5), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--sb-flip) ease;
+}
+.sb-leaf[data-turned="true"] .sb-face--front::after {
+  opacity: 1;
+}
+.sb-face--back::after {
+  background: linear-gradient(to left, oklch(from var(--shade) l c h / 0.5), transparent 70%);
+  opacity: 1;
+}
+.sb-leaf[data-turned="true"] .sb-face--back::after {
+  opacity: 0;
+}
+
+/* ---------- a page ---------- */
+.sb-page {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  --sb-surface: var(--paper);
+}
+.sb-paper,
+.sb-surface {
+  background-color: var(--sb-surface);
+  background-image: var(--sb-grain);
+}
+.sb-page.sb-paper {
+  box-shadow: inset 0 0 0 1px oklch(from var(--shade) l c h / 0.18);
+}
+
+/* Worn, mottled gold double border: thick outer line, thin inner line. */
+.sb-frame {
+  position: absolute;
+  inset: 3.4cqw;
+  padding: 1.5cqw;
+  border-radius: 0.5cqw;
+  pointer-events: none;
+}
+.sb-frame,
+.sb-frame > div > div {
+  background:
+    var(--sb-mottle),
+    linear-gradient(
+      102deg,
+      var(--gold-light) 0%,
+      var(--gold) 16%,
+      var(--gold-dark) 31%,
+      var(--gold) 47%,
+      var(--gold-light) 61%,
+      var(--gold) 76%,
+      var(--gold-dark) 90%,
+      var(--gold) 100%
+    );
+}
+.sb-frame > div {
+  height: 100%;
+  padding: 0.95cqw;
+}
+.sb-frame > div > div {
+  height: 100%;
+  padding: 0.5cqw;
+}
+.sb-frame > div > div > div {
+  height: 100%;
+}
+
+.sb-inner {
+  position: absolute;
+  inset: 9.5cqw 10cqw 9.5cqw 10.5cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqw;
+  min-height: 0;
+}
+.sb-page[data-side="left"] .sb-inner {
+  inset: 9.5cqw 10.5cqw 9.5cqw 10cqw;
+}
+
+/* Crease / shadow where the page meets the spine, plus a faint aged edge. */
+.sb-gutter {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to right,
+      oklch(from var(--shade) l c h / 0.42),
+      oklch(from var(--shade) l c h / 0.12) 3.5%,
+      transparent 11%
+    ),
+    linear-gradient(to left, oklch(from var(--shade) l c h / 0.12), transparent 4%),
+    radial-gradient(130% 100% at 50% 50%, transparent 60%, oklch(from var(--gold-dark) l c h / 0.2));
+}
+.sb-page[data-side="left"] .sb-gutter {
+  transform: scaleX(-1);
+}
+
+.sb-heading {
+  font-family: var(--font-blackletter);
+  font-weight: 500;
+  font-size: clamp(0.9rem, min(4.7cqw, 3cqh), 1.6rem);
+  line-height: 1.1;
+  color: var(--ink-black);
+  text-align: right;
+  flex: none;
+}
+.sb-page[data-side="left"] .sb-heading {
+  text-align: left;
+}
+.sb-title {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  font-size: clamp(1.55rem, min(8.6cqw, 5.4cqh), 3.2rem);
+  line-height: 1.15;
+  color: var(--ink-red);
+  transform: rotate(-1.2deg);
+  transform-origin: left center;
+  flex: none;
+  overflow-wrap: anywhere;
+}
+.sb-body {
+  font-family: var(--font-hand);
+  font-size: clamp(1.1rem, min(5.9cqw, 3.5cqh), 2.2rem);
+  line-height: 1.3;
+  color: var(--ink-blue);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  flex: none;
+}
+.sb-body--small {
+  font-size: clamp(1.02rem, min(5.2cqw, 3.1cqh), 1.9rem);
+}
+.sb-body--center {
+  text-align: center;
+}
+.sb-names {
+  font-family: var(--font-hand);
+  font-size: clamp(1.5rem, min(8.4cqw, 5cqh), 3.1rem);
+  line-height: 1.2;
+  text-align: center;
+  flex: none;
+  overflow-wrap: anywhere;
+}
+.sb-note {
+  font-family: var(--font-hand);
+  font-size: clamp(1rem, min(4.9cqw, 3cqh), 1.7rem);
+  line-height: 1.35;
+  color: var(--ink-green);
+  transform: rotate(-2.5deg);
+  align-self: flex-start;
+  margin-left: 3cqw;
+  margin-right: 17cqw;
+  flex: none;
+}
+.sb-page[data-side="left"] .sb-note {
+  align-self: flex-end;
+  margin-right: 3cqw;
+  margin-left: 17cqw;
+}
+.sb-ink-blue {
+  color: var(--ink-blue);
+}
+.sb-ink-red {
+  color: var(--ink-red);
+}
+.sb-ink-green {
+  color: var(--ink-green);
+}
+.sb-loud {
+  font-style: normal;
+  color: var(--ink-red);
+}
+.sb-scratch {
+  text-decoration: line-through solid var(--ink-red);
+  text-decoration-thickness: 0.12em;
+  opacity: 0.85;
+}
+
+.sb-art {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.sb-doodle {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sb-mark {
+  flex: none;
+  width: clamp(1.7rem, 9cqw, 3rem);
+  height: clamp(1.7rem, 9cqw, 3rem);
+  overflow: visible;
+}
+
+.sb-details {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3rem, 1.8cqh, 1rem);
+  flex: none;
+  user-select: text;
+}
+.sb-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 3cqw;
+}
+.sb-row dt {
+  font-size: clamp(0.95rem, min(4.4cqw, 2.7cqh), 1.5rem);
+  line-height: 1.25;
+  color: var(--ink-green);
+}
+.sb-row dd {
+  font-size: clamp(1.1rem, min(5.9cqw, 3.5cqh), 2.2rem);
+  line-height: 1.25;
+  color: var(--ink-blue);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.sb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  min-height: 2.75rem;
+  padding: 0 0.2rem;
+  font-size: clamp(1.1rem, min(5.9cqw, 3.5cqh), 2.2rem);
+  color: var(--ink-red);
+  text-decoration: underline wavy;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.2em;
+  flex: none;
+}
+
+.sb-end-title {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  font-size: clamp(2.4rem, min(17cqw, 10cqh), 6rem);
+  line-height: 0.95;
+  text-align: center;
+  color: var(--ink-black);
+  flex: none;
+}
+.sb-again {
+  align-self: center;
+  min-height: 2.75rem;
+  padding: 0.1rem 1.1rem;
+  font-size: clamp(1.02rem, min(5cqw, 3cqh), 1.7rem);
+  color: var(--ink-blue);
+  border: 0.14rem solid var(--ink-blue);
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  background: transparent;
+  flex: none;
+}
+
+/* Folded corner: tap to turn. The flap is the upper-left triangle of the square. */
+.sb-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: clamp(2.75rem, 14cqw, 4.6rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-top-left-radius: 0.3rem;
+  background: linear-gradient(
+    to bottom right,
+    var(--paper) 0%,
+    var(--paper-shade) 36%,
+    oklch(from var(--shade) l c h / 0.55) 50%,
+    var(--paper-under) 51%,
+    var(--paper-shade) 100%
+  );
+  box-shadow: -0.15rem -0.15rem 0.5rem oklch(from var(--shade) l c h / 0.3);
+  transition: width 0.25s ease;
+}
+.sb-corner:hover,
+.sb-corner:focus-visible {
+  width: clamp(3.1rem, 17cqw, 5.4rem);
+}
+.sb-page[data-side="left"] .sb-corner {
+  right: auto;
+  left: 0;
+  transform: scaleX(-1);
+}
+
+/* ---------- the closed cover ---------- */
+.sb-cover {
+  --sb-surface: var(--moss);
+  background:
+    var(--sb-grain),
+    radial-gradient(120% 90% at 55% 40%, var(--moss-light), var(--moss) 55%, var(--moss-dark));
+  box-shadow: inset 0 0 2.2rem oklch(0 0 0 / 0.45);
+}
+.sb-cover .sb-frame {
+  inset: 5.5cqw 5.5cqw 5.5cqw 9cqw;
+}
+.sb-cover .sb-surface {
+  background-image: var(--sb-grain), radial-gradient(120% 90% at 55% 40%, var(--moss-light), var(--moss) 60%, var(--moss-dark));
+}
+.sb-spine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5.5cqw;
+  background: linear-gradient(to right, oklch(0 0 0 / 0.5), oklch(0 0 0 / 0.12) 70%, oklch(1 0 0 / 0.08));
+  border-right: 1px solid oklch(0 0 0 / 0.35);
+  pointer-events: none;
+}
+.sb-cover-inner {
+  position: absolute;
+  inset: 12cqw 11cqw 12cqw 14.5cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqh;
+  text-align: center;
+}
+.sb-cover-art {
+  width: 62%;
+  flex: 0 1 34%;
+  min-height: 0;
+}
+.sb-cover-title {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  font-size: clamp(2.1rem, min(13.5cqw, 8.5cqh), 5.4rem);
+  line-height: 0.98;
+  color: var(--gold-light);
+  text-shadow:
+    0 0.06em 0 oklch(0 0 0 / 0.45),
+    0 0 0.5em oklch(from var(--gold-dark) l c h / 0.35);
+  overflow-wrap: anywhere;
+}
+.sb-cover-sub {
+  font-size: clamp(1.15rem, min(6.2cqw, 3.8cqh), 2.2rem);
+  line-height: 1.1;
+  color: var(--paper);
+  opacity: 0.92;
+}
+.sb-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.1rem;
+  margin-top: 1cqh;
+  padding: 0.2rem 1.2rem 0.2rem 1.4rem;
+  font-size: clamp(1.25rem, min(6.4cqw, 3.9cqh), 2.1rem);
+  color: var(--moss-dark);
+  background: var(--sb-mottle), linear-gradient(100deg, var(--gold-light), var(--gold) 55%, var(--gold-light));
+  border: 0.14rem solid var(--gold-dark);
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  box-shadow: 0 0.25rem 0.7rem oklch(0 0 0 / 0.45);
+  transform: rotate(-1.5deg);
+}
+.sb-open svg {
+  animation: sb-nudge 1.6s ease-in-out infinite;
+}
+@keyframes sb-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(0.3rem);
+  }
+}
+
+/* ---------- controls under the book ---------- */
+.sb-controls {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  height: calc(3.5rem + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: opacity 0.6s ease;
+}
+.sb-controls[data-visible="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.sb-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--gold-light);
+  background: oklch(from var(--moss-dark) l c h / 0.75);
+  border: 0.1rem solid oklch(from var(--gold) l c h / 0.55);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+}
+.sb-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.sb-btn--music {
+  position: absolute;
+  right: max(0.6rem, env(safe-area-inset-right));
+}
+.sb-pageno {
+  min-width: 4.4rem;
+  text-align: center;
+  font-size: 1.1rem;
+  color: oklch(from var(--paper) l c h / 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-book,
+  .sb-board,
+  .sb-leaf,
+  .sb-book[data-mode="single"] .sb-leaf[data-turned="true"],
+  .sb-face::after,
+  .sb-corner {
+    transition: opacity 0.25s linear;
+  }
+  .sb-open svg {
+    animation: none;
+  }
+}
